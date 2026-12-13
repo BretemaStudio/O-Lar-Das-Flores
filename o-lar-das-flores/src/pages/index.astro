@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Offer from '../components/Offer.astro';
+import Wedding from '../components/Wedding.astro';
+import Order from '../components/Order.astro';
+import Proof from '../components/Proof.astro';
+import Visit from '../components/Visit.astro';
+import Footer from '../components/Footer.astro';
+import StickyBar from '../components/StickyBar.astro';
+import { site } from '../data/site';
+---
+<Base
+  title="O Lar das Flores | Floristería en Arteixo: ramos, plantas y bodas"
+  description="Floristería en Arteixo. Ramos hechos a mano, plantas, regalos a distancia y flores para bodas. Pide por WhatsApp y te enseñamos fotos antes de decidir."
+>
+  <Header />
+  <main>
+    <Hero />
+    <Offer />
+    <Wedding />
+    <Order />
+    <Proof />
+    <Visit />
+  </main>
+  <Footer />
+  <StickyBar />
+  <script>
+    import { initMotion } from '../scripts/motion';
+    import { initBuilder } from '../scripts/builder';
+    import { initStatus } from '../scripts/status';
+    import { site } from '../data/site';
+
+    (window as unknown as { __ready?: boolean }).__ready = true;
+    const reduced = document.documentElement.classList.contains('reduced-motion');
+    initStatus();
+    initBuilder(site.whatsapp);
+    initMotion(reduced);
+  </script>
+</Base>

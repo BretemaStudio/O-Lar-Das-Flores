@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import FlowerGlyph from './FlowerGlyph.astro';
+import { waLink } from '../data/site';
+const href = waLink('Hola, me gustaría hacer un pedido de flores.');
+---
+<header class="hdr" data-header>
+  <div class="container hdr__in">
+    <a class="brand" href="#inicio" aria-label="O Lar das Flores, volver al inicio">
+      <FlowerGlyph class="brand__mark" />
+      <span class="brand__name">O Lar das Flores</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#que-hacemos">Qué hacemos</a>
+      <a href="#bodas">Bodas</a>
+      <a href="#pedir">Cómo pedir</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="btn btn--wa btn--sm" href={href} target="_blank" rel="noopener" data-cta="header">
+      <Icon name="chat" /> <span>Pedir<span class="hdr__long"> por WhatsApp</span></span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    height: var(--header-h);
+    background: color-mix(in srgb, var(--neboa) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .hdr.is-scrolled { border-bottom-color: var(--linea); }
+  .hdr__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .brand :global(.brand__mark) { width: 2rem; height: 2rem; color: var(--camelia-deep); }
+  .brand__name { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: -0.01em; white-space: nowrap; }
+  .nav { display: none; gap: 2rem; }
+  .nav a { text-decoration: none; font-weight: 550; font-size: 0.98rem; color: var(--ameixa-2); transition: color 0.2s; }
+  .nav a:hover { color: var(--hortensia); }
+  @media (min-width: 900px) { .nav { display: flex; } }
+  @media (max-width: 520px) {
+    .brand__name { font-size: 1.15rem; }
+    .hdr :global(.btn--sm) { padding-inline: 0.95rem; font-size: 0.9rem; }
+  }
+  @media (max-width: 560px) { .hdr__long { display: none; } }
+</style>

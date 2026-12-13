@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { site, mapsView } from '../data/site';
+// Temas que se repiten en las opiniones públicas. Cuando tengáis permiso de la clienta,
+// sustituidlos por citas reales con nombre.
+const themes = [
+  { title: 'Cercanía por WhatsApp', text: 'Quien pide desde lejos cuenta que le atienden con paciencia, con fotos y explicándolo todo.' },
+  { title: 'Gusto al montar ramos', text: 'Se repite que aciertan con lo que la persona tenía en la cabeza, incluso con pocas pistas.' },
+  { title: 'Ayuda el día de la boda', text: 'Las parejas destacan que se implican hasta el último detalle, incluso con cambios de última hora.' },
+];
+---
+<section class="proof section" id="opiniones">
+  <div class="container proof__in">
+    <div class="proof__head">
+      <p class="proof__score" aria-label={`${site.rating.value} de 5 en Google`}>
+        <span class="proof__num">{site.rating.value}</span>
+        <span class="proof__stars" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map(() => <Icon name="star" />)}
+        </span>
+      </p>
+      <h2 class="h2">Lo que más se repite en las opiniones.</h2>
+      <p class="lead">{site.rating.count} personas han dejado su opinión en Google.</p>
+      <a class="link-arrow" href={mapsView} target="_blank" rel="noopener" data-cta="proof-google">Ver opiniones en Google</a>
+    </div>
+    <ul class="proof__list">
+      {themes.map((t) => (
+        <li class="theme">
+          <h3 class="theme__title">{t.title}</h3>
+          <p>{t.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proof { background: var(--papel); }
+  .proof__in { display: grid; gap: 3rem; }
+  .proof__head { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+  .proof__score { display: inline-flex; align-items: center; gap: 0.8rem; }
+  .proof__num { font-family: var(--font-display); font-size: clamp(3.4rem, 7vw, 5rem); line-height: 1; color: var(--camelia-deep); }
+  .proof__stars { display: inline-flex; gap: 0.15rem; color: #E3A72F; font-size: 1.25rem; }
+  .proof__list { display: grid; gap: 0; }
+  .theme { padding-block: 1.5rem; border-top: 1px solid var(--linea); display: grid; gap: 0.4rem; }
+  .theme:last-child { border-bottom: 1px solid var(--linea); }
+  .theme__title { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+  .theme p { color: var(--ameixa-2); max-width: 32rem; }
+  @media (min-width: 900px) {
+    .proof__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; align-items: start; }
+    .theme:first-child { border-top: 1.5px solid var(--ameixa); }
+  }
+</style>

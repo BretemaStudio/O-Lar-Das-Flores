@@ -1,0 +1,11 @@
+---
+interface Props { class?: string; petals?: number }
+const { class: cls = '', petals = 5 } = Astro.props;
+const angles = Array.from({ length: petals }, (_, i) => (360 / petals) * i);
+---
+<svg class={`glyph ${cls}`} viewBox="-16 -16 32 32" aria-hidden="true" focusable="false">
+  <g class="glyph__petals" fill="currentColor" fill-opacity=".92">
+    {angles.map((a) => <ellipse cx="0" cy="-7.5" rx="4.6" ry="7.5" transform={`rotate(${a})`} />)}
+  </g>
+  <circle r="3.1" fill="var(--glyph-core, #F4C95D)" />
+</svg>

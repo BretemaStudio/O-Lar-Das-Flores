@@ -1,0 +1,56 @@
+---
+import FlowerGlyph from './FlowerGlyph.astro';
+const items = [
+  { key: 'ramo', title: 'Ramos a tu gusto', text: 'Dinos la ocasión, los colores y cuánto quieres gastar. Lo preparamos a mano y te enseñamos una foto.', cta: 'Encargar un ramo' },
+  { key: 'planta', title: 'Plantas para regalar o para casa', text: 'Una planta que dure y alegre. Te aconsejamos según la luz y el sitio donde va a vivir.', cta: 'Pedir una planta' },
+  { key: 'distancia', title: 'Regalos a distancia', text: '¿Vives lejos? Nos escribes, elegimos juntos y lo entregamos por ti. Para cumpleaños, nacimientos o un “estoy pensando en ti”.', cta: 'Enviar flores a alguien' },
+  { key: 'boda', title: 'Bodas y eventos', text: 'Ramo de novia, ceremonia y mesas. Te acompañamos desde la primera idea hasta el día de la boda.', cta: 'Pedir presupuesto' },
+];
+---
+<section class="offer section" id="que-hacemos">
+  <div class="container offer__grid">
+    <div class="offer__head">
+      <h2 class="h2">Qué podemos prepararte</h2>
+      <p class="lead">Elige lo que necesitas y te escribimos con ideas. Sin compromiso.</p>
+    </div>
+
+    <ul class="offer__list">
+      {items.map((it) => (
+        <li class="row">
+          <FlowerGlyph class="row__glyph" petals={it.key === 'boda' ? 8 : it.key === 'planta' ? 4 : it.key === 'distancia' ? 6 : 5} />
+          <div class="row__body">
+            <h3 class="row__title">{it.title}</h3>
+            <p class="row__text">{it.text}</p>
+          </div>
+          <a class="btn btn--ghost btn--sm row__cta" href="#pedir" data-preset={it.key} data-cta={`offer-${it.key}`}>{it.cta}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .offer__grid { display: grid; gap: 2.5rem; }
+  .offer__head { display: grid; gap: 1rem; align-content: start; }
+  .offer__list { border-top: 1.5px solid var(--ameixa); }
+  .row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem 1.2rem;
+    align-items: start;
+    padding-block: 1.7rem;
+    border-bottom: 1px solid var(--linea);
+  }
+  .row :global(.row__glyph) { width: 2.6rem; height: 2.6rem; color: var(--camelia); transition: transform 0.6s cubic-bezier(.2,.8,.2,1), color 0.3s; }
+  .row:hover :global(.row__glyph) { transform: rotate(36deg) scale(1.08); color: var(--camelia-deep); }
+  .row__title { font-size: clamp(1.4rem, 2.4vw, 1.85rem); margin-bottom: 0.4rem; }
+  .row__text { color: var(--ameixa-2); max-width: 34rem; }
+  .row__cta { grid-column: 2; justify-self: start; margin-top: 0.4rem; }
+
+  @media (min-width: 900px) {
+    .offer__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; }
+    .offer__head { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+    .row { grid-template-columns: auto 1fr auto; align-items: center; }
+    .row__cta { grid-column: 3; margin-top: 0; }
+  }
+</style>

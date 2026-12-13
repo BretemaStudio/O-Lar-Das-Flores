@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { site, hoursRows, fmt, mapsRoute } from '../data/site';
+const slotsText = (slots: number[][]) => slots.length ? slots.map(([a, b]) => `${fmt(a)} a ${fmt(b)}`).join(' y ') : 'Cerrado';
+---
+<section class="visit section" id="visitanos">
+  <div class="container visit__in">
+    <div class="visit__copy">
+      <h2 class="h2">Pásate por la tienda.</h2>
+      <p class="lead">{site.locality}, {site.region}. Si prefieres no moverte, escríbenos y te lo preparamos.</p>
+      <p class="visit__status" data-open-status data-open="unknown">
+        <span class="open-dot" aria-hidden="true"></span><span data-open-text>Consulta nuestro horario</span>
+      </p>
+      <div class="visit__cta">
+        <a class="btn btn--wa" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" data-cta="visit-whatsapp"><Icon name="chat" /> Pedir por WhatsApp</a>
+        <a class="btn btn--ghost" href={`tel:${site.phoneTel}`} data-cta="visit-call"><Icon name="phone" /> Llamar</a>
+        <a class="btn btn--ghost" href={mapsRoute} target="_blank" rel="noopener" data-cta="visit-route"><Icon name="pin" /> Cómo llegar</a>
+      </div>
+    </div>
+
+    <div class="hours" data-hours>
+      <h3 class="hours__title"><Icon name="clock" /> Horario</h3>
+      <dl class="hours__list">
+        {hoursRows.map((r) => (
+          <div class="hours__row" data-days={r.days.join(',')}>
+            <dt>{r.label}</dt>
+            <dd>{slotsText(r.slots)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="hours__tel">Teléfono y WhatsApp: <a class="link-arrow" href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit__in { display: grid; gap: 3rem; align-items: start; }
+  .visit__copy { display: grid; gap: 1.4rem; justify-items: start; }
+  .visit__status { display: inline-flex; align-items: center; font-weight: 600; }
+  .visit__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+  .hours { background: var(--papel); border-radius: 0.6rem 1.9rem 1.9rem 1.9rem; padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: 0 30px 60px -38px rgba(42, 24, 56, 0.45); display: grid; gap: 1.1rem; }
+  .hours__title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.6rem; }
+  .hours__title :global(.icon) { color: var(--hortensia); }
+  .hours__list { margin: 0; display: grid; }
+  .hours__row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0.9rem; margin-inline: -0.9rem; border-radius: 0.7rem; border-top: 1px solid var(--linea); transition: background-color 0.3s; }
+  .hours__row:first-child { border-top: 0; }
+  .hours__row dt { font-weight: 650; }
+  .hours__row dd { margin: 0; color: var(--ameixa-2); text-align: right; }
+  .hours__row.is-today { background: #E9E5FB; }
+  .hours__row.is-today dd { color: var(--ameixa); font-weight: 650; }
+  .hours__tel { color: var(--ameixa-2); font-size: 0.97rem; }
+
+  @media (min-width: 900px) { .visit__in { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 5rem; } }
+</style>

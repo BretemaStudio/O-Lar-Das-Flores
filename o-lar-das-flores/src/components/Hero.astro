@@ -1,0 +1,126 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+const href = waLink('Hola, me gustaría encargar flores. ¿Me podéis ayudar a elegir?');
+const petalAngles = [0, 45, 90, 135, 180, 225, 270, 315];
+---
+<section class="hero" id="inicio">
+  <div class="hero__stage" data-flower>
+    <canvas class="hero__canvas" aria-hidden="true"></canvas>
+    <svg class="hero__fallback" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+      <g fill="#F3BBCB" fill-opacity=".9">
+        {petalAngles.map((a) => <ellipse cx="0" cy="-48" rx="30" ry="50" transform={`rotate(${a})`} />)}
+      </g>
+      <g fill="#E887A5" fill-opacity=".9">
+        {petalAngles.map((a) => <ellipse cx="0" cy="-32" rx="21" ry="34" transform={`rotate(${a + 22})`} />)}
+      </g>
+      <g fill="#D35C84" fill-opacity=".92">
+        {petalAngles.map((a) => <ellipse cx="0" cy="-18" rx="13" ry="20" transform={`rotate(${a})`} />)}
+      </g>
+      <circle r="9" fill="#F4C95D" />
+    </svg>
+  </div>
+
+  <div class="container hero__copy">
+    <p class="hero__status" data-open-status data-open="unknown">
+      <span class="open-dot" aria-hidden="true"></span><span data-open-text>Floristería en Arteixo</span>
+    </p>
+
+    <h1 class="hero__title">
+      <span class="line"><span>Flores frescas,</span></span>
+      <span class="line"><span>hechas a mano</span></span>
+      <span class="line"><span>en Arteixo.</span></span>
+    </h1>
+
+    <p class="lead hero__lead">
+      Ramos, plantas y flores para tu boda. Cuéntanos qué buscas por WhatsApp
+      y te enseñamos fotos antes de decidir.
+    </p>
+
+    <div class="cta-row" data-hero-cta>
+      <a class="btn btn--wa" href={href} target="_blank" rel="noopener" data-cta="hero-whatsapp">
+        <Icon name="chat" /> Pedir por WhatsApp
+      </a>
+      <a class="btn btn--ghost" href={`tel:${site.phoneTel}`} data-cta="hero-call">
+        <Icon name="phone" /> Llamar al {site.phoneDisplay}
+      </a>
+    </div>
+
+    <ul class="hero__proof">
+      <li><Icon name="star" class="proof__star" /> {site.rating.value} en Google ({site.rating.count} opiniones)</li>
+      <li><Icon name="check" class="proof__check" /> Pedidos a distancia por WhatsApp</li>
+      <li><Icon name="check" class="proof__check" /> Bodas y eventos</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: calc(100svh - var(--header-h));
+    overflow: clip;
+  }
+  .hero__stage {
+    position: relative;
+    grid-row: 1;
+    height: clamp(17rem, 44svh, 26rem);
+    pointer-events: none;
+  }
+  .hero__canvas, .hero__fallback {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .hero__canvas { opacity: 0; transition: opacity 0.6s; pointer-events: auto; touch-action: pan-y; }
+  :global(.has-webgl) .hero__canvas { opacity: 1; }
+  :global(.has-webgl) .hero__fallback { display: none; }
+  .hero__fallback { padding: 8%; }
+
+  .hero__copy {
+    grid-row: 2;
+    display: flex; flex-direction: column; align-items: flex-start;
+    gap: 1.5rem;
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+  }
+
+  .hero__status {
+    display: inline-flex; align-items: center;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: var(--papel);
+    border: 1px solid var(--linea);
+    font-size: 0.92rem; font-weight: 600;
+  }
+
+  .hero__title { font-size: clamp(2.7rem, 8.6vw, 5.6rem); line-height: 1.02; }
+  :global(.line) { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  :global(.line > span) { display: inline-block; }
+
+  .hero__lead { max-width: 30rem; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+  .hero__proof { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.97rem; color: var(--ameixa-2); }
+  .hero__proof li { display: flex; align-items: center; gap: 0.55rem; }
+  .hero__proof :global(.proof__star) { color: #E3A72F; }
+  .hero__proof :global(.proof__check) { color: var(--folla); }
+
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+    .hero__stage {
+      grid-column: 2; grid-row: 1;
+      height: 100%; min-height: min(46rem, calc(100svh - var(--header-h)));
+      margin-right: calc(-1 * var(--gutter));
+    }
+    .hero__copy {
+      grid-column: 1; grid-row: 1;
+      width: auto; margin-inline: 0;
+      margin-left: max(var(--gutter), calc((100vw - var(--maxw)) / 2));
+      padding-block: 2rem 3rem;
+      padding-right: 1rem;
+    }
+    .hero__proof { flex-direction: row; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+    .hero__title { font-size: clamp(2.6rem, 5.2vw, 4.9rem); }
+  }
+
+</style>

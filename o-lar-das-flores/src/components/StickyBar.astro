@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+const href = waLink('Hola, me gustaría encargar flores. ¿Me podéis ayudar a elegir?');
+---
+<div class="bar" data-sticky-bar>
+  <a class="btn btn--ghost" href={`tel:${site.phoneTel}`} data-cta="bar-call"><Icon name="phone" /> Llamar</a>
+  <a class="btn btn--wa" href={href} target="_blank" rel="noopener" data-cta="bar-whatsapp"><Icon name="chat" /> Pedir por WhatsApp</a>
+</div>
+
+<style>
+  .bar {
+    position: fixed; z-index: 60; left: 0; right: 0; bottom: 0;
+    display: grid; grid-template-columns: auto 1fr; gap: 0.6rem;
+    padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--papel) 92%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--linea);
+    transform: translateY(110%);
+    transition: transform 0.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .bar.is-visible { transform: translateY(0); }
+  @media (min-width: 820px) { .bar { display: none; } }
+</style>

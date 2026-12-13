@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+const href = waLink('Hola, quiero pedir presupuesto para las flores de mi boda.');
+
+// Hortensia generada con florecillas de cuatro pétalos (determinista, sin imágenes)
+const rnd = (n: number) => { const x = Math.sin(n * 91.345) * 10000; return x - Math.floor(x); };
+const tints = ['#8F86FF', '#A79FFF', '#6F65EA', '#C9BEF5', '#F0A0B5', '#B8AEFF'];
+const florets = Array.from({ length: 74 }, (_, i) => {
+  const a = i * 2.399963;
+  const r = 118 * Math.sqrt((i + 0.5) / 74);
+  return { x: 150 + Math.cos(a) * r, y: 150 + Math.sin(a) * r, s: 0.8 + rnd(i) * 0.6, rot: rnd(i + 9) * 90, c: tints[Math.floor(rnd(i + 3) * tints.length)] };
+});
+const points = ['Ramo de novia', 'Ceremonia', 'Mesas y decoración'];
+---
+<section class="wed section" id="bodas">
+  <div class="container wed__in">
+    <div class="wed__copy">
+      <h2 class="h2">Tu boda, con las flores que imaginas.</h2>
+      <p class="lead">
+        Nos cuentas cómo quieres que se sienta el día y lo hacemos realidad.
+        Si cambia el plan, nos adaptamos.
+      </p>
+      <ul class="wed__points">
+        {points.map((p) => <li><Icon name="check" /> {p}</li>)}
+      </ul>
+      <div class="wed__cta">
+        <a class="btn btn--camelia" href="#pedir" data-preset="boda" data-cta="wedding-builder">Pedir presupuesto de boda</a>
+        <a class="btn wed__wa" href={href} target="_blank" rel="noopener" data-cta="wedding-whatsapp"><Icon name="chat" /> Escribir directamente</a>
+      </div>
+    </div>
+
+    <svg class="wed__art" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+      {florets.map((f) => (
+        <g transform={`translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) rotate(${f.rot.toFixed(0)}) scale(${f.s.toFixed(2)})`} fill={f.c}>
+          <ellipse cx="0" cy="-6" rx="5.2" ry="7" />
+          <ellipse cx="0" cy="-6" rx="5.2" ry="7" transform="rotate(90)" />
+          <ellipse cx="0" cy="-6" rx="5.2" ry="7" transform="rotate(180)" />
+          <ellipse cx="0" cy="-6" rx="5.2" ry="7" transform="rotate(270)" />
+          <circle r="2" fill="#F6F0FF" />
+        </g>
+      ))}
+    </svg>
+  </div>
+</section>
+
+<style>
+  .wed { background: var(--ameixa); color: #fff; overflow: clip; }
+  .wed__in { display: grid; gap: 3rem; align-items: center; }
+  .wed__copy { display: grid; gap: 1.5rem; justify-items: start; }
+  .wed .lead { color: #D9CFE6; }
+  .wed__points { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+  .wed__points li { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+  .wed__points :global(.icon) { color: var(--camelia); }
+  .wed__cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.5rem; }
+  .wed__wa { --btn-bg: transparent; --btn-fg: #fff; --btn-bd: rgba(255,255,255,0.5); }
+  .wed__wa:hover { --btn-bg: #fff; --btn-fg: var(--ameixa); }
+  .wed__art { width: min(100%, 26rem); justify-self: center; transform-origin: 50% 50%; }
+  @media (min-width: 900px) {
+    .wed__in { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 5rem; }
+    .wed__art { width: min(100%, 31rem); justify-self: end; }
+  }
+</style>

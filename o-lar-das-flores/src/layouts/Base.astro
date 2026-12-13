@@ -1,0 +1,59 @@
+---
+import '@fontsource/gloock';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+
+const hoursSpec = [
+  { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '10:00', closes: '13:30' },
+  { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '17:00', closes: '20:00' },
+  { days: ['Saturday'], opens: '10:00', closes: '13:30' },
+].map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes }));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Florist',
+  name: site.name,
+  telephone: site.phoneTel,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.locality,
+    addressRegion: site.region,
+    postalCode: site.postalCode,
+    addressCountry: 'ES',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  openingHoursSpecification: hoursSpec,
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F4F0F8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add('js');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('reduced-motion');
+        // Salvavidas: si el JS no arranca, nada se queda oculto
+        setTimeout(function () { if (!window.__ready) h.classList.add('no-anim'); }, 4000);
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

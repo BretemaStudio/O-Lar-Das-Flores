@@ -1,0 +1,158 @@
+---
+import Icon from './Icon.astro';
+import FlowerGlyph from './FlowerGlyph.astro';
+import { site } from '../data/site';
+
+const steps = [
+  { title: 'Cuéntanos qué necesitas', text: 'Ocasión, fecha y un presupuesto aproximado. Con una frase nos vale.' },
+  { title: 'Te enseñamos fotos', text: 'Te respondemos por WhatsApp con ideas y fotos para que elijas con calma.' },
+  { title: 'Lo recoges o lo entregamos', text: 'Pasas por la tienda o lo llevamos nosotros. También si el regalo es para alguien que vive lejos.' },
+];
+const types = [
+  { key: 'ramo', label: 'Un ramo' },
+  { key: 'planta', label: 'Una planta' },
+  { key: 'distancia', label: 'Regalo a distancia' },
+  { key: 'boda', label: 'Boda o evento' },
+];
+const budgets = ['Aún no lo sé', 'Hasta 30 €', 'Entre 30 y 60 €', 'Más de 60 €'];
+---
+<section class="order section" id="pedir">
+  <div class="container order__grid">
+    <div class="order__steps">
+      <h2 class="h2">Pedir es tan fácil como escribir un mensaje.</h2>
+      <div class="steps-wrap" data-steps>
+      <span class="steps__stem" aria-hidden="true"><span class="steps__fill" data-stem-fill></span></span>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step" data-step>
+            <span class="step__mark"><FlowerGlyph class="step__glyph" petals={5 + i} /></span>
+            <div>
+              <h3 class="step__title"><span class="sr-only">Paso {i + 1}: </span>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      </div>
+    </div>
+
+    <div class="builder" data-builder>
+      <h3 class="builder__title">Prepara tu mensaje</h3>
+      <p class="builder__hint">Rellena lo que sepas. Se abre WhatsApp con el mensaje ya escrito y solo tienes que enviarlo.</p>
+
+      <fieldset class="field">
+        <legend>¿Qué necesitas?</legend>
+        <div class="chips">
+          {types.map((t, i) => (
+            <label class="chip">
+              <input type="radio" name="tipo" value={t.key} checked={i === 0} />
+              <span>{t.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field__label">¿Para cuándo?</span>
+          <input type="date" name="fecha" data-date />
+        </label>
+        <label class="field">
+          <span class="field__label">Presupuesto aproximado</span>
+          <select name="presupuesto">
+            {budgets.map((b) => <option value={b}>{b}</option>)}
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Algo más que debamos saber (opcional)</span>
+        <textarea name="nota" rows="2" placeholder="Colores, a quién va dirigido, si es sorpresa…"></textarea>
+      </label>
+
+      <div class="bubble" aria-live="polite">
+        <span class="bubble__label">Así se verá tu mensaje</span>
+        <p class="bubble__text" data-preview></p>
+      </div>
+
+      <a class="btn btn--wa builder__send" href="#" target="_blank" rel="noopener" data-send data-cta="builder-send">
+        <Icon name="chat" /> Enviar por WhatsApp
+      </a>
+      <p class="builder__alt">¿Prefieres hablar? <a class="link-arrow" href={`tel:${site.phoneTel}`} data-cta="builder-call">Llama al {site.phoneDisplay}</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .order { background: var(--musgo); }
+  .order__grid { display: grid; gap: 3.5rem; align-items: start; }
+
+  .order__steps { display: grid; gap: 2.5rem; }
+  .steps-wrap { position: relative; }
+  .steps { display: grid; gap: 2.2rem; padding-left: 0; }
+  .steps__stem { position: absolute; left: 1.45rem; top: 1.6rem; bottom: 1.6rem; width: 3px; border-radius: 3px; background: color-mix(in srgb, var(--folla) 18%, transparent); overflow: hidden; }
+  .steps__fill { display: block; width: 100%; height: 100%; background: var(--folla); transform-origin: top; transform: scaleY(var(--stem, 1)); }
+  .step { position: relative; display: grid; grid-template-columns: 3rem 1fr; gap: 1.1rem; align-items: start; }
+  .step__mark { width: 3rem; height: 3rem; display: grid; place-items: center; }
+  .step :global(.step__glyph) { width: 3rem; height: 3rem; color: var(--camelia-deep); --glyph-core: #F4C95D; transform-origin: 50% 50%; }
+  .step__title { font-size: clamp(1.3rem, 2.2vw, 1.65rem); margin-bottom: 0.3rem; padding-top: 0.35rem; }
+  .step p { color: var(--ameixa-2); max-width: 28rem; }
+
+  /* ---- Constructor de mensaje ---- */
+  .builder {
+    display: grid; gap: 1.25rem;
+    background: var(--papel);
+    border-radius: 1.9rem 1.9rem 1.9rem 0.6rem;
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    box-shadow: 0 30px 60px -34px rgba(42, 24, 56, 0.45);
+  }
+  .builder__title { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  .builder__hint { color: var(--ameixa-2); font-size: 0.98rem; }
+
+  .field { display: grid; gap: 0.45rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+  .field legend, .field__label { font-weight: 650; font-size: 0.95rem; padding: 0; }
+  .field-row { display: grid; gap: 1.25rem; }
+  .field input[type='date'], .field select, .field textarea {
+    width: 100%; font: inherit; color: var(--ameixa);
+    background: var(--neboa);
+    border: 1.5px solid transparent;
+    border-radius: 0.85rem;
+    padding: 0.75rem 0.95rem;
+    min-height: 3rem;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .field textarea { resize: vertical; }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: var(--linea); }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--hortensia); background: #fff; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.05rem;
+    border-radius: 999px; background: var(--neboa); border: 1.5px solid transparent;
+    font-weight: 600; font-size: 0.97rem; transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .chip:hover span { border-color: var(--linea); }
+  .chip input:checked + span { background: var(--ameixa); color: #fff; }
+  .chip input:focus-visible + span { outline: 3px solid var(--hortensia); outline-offset: 3px; }
+
+  .bubble { display: grid; gap: 0.4rem; }
+  .bubble__label { font-size: 0.85rem; color: var(--ameixa-2); font-weight: 600; }
+  .bubble__text {
+    background: #DDF3E6; color: #123b2b;
+    border-radius: 1.1rem 1.1rem 0.3rem 1.1rem;
+    padding: 0.9rem 1.1rem; font-size: 0.98rem; line-height: 1.5;
+    transition: background-color 0.3s;
+  }
+  .bubble__text.is-updated { background: #c9ecd8; }
+
+  .builder__send { width: 100%; min-height: 3.4rem; font-size: 1.05rem; }
+  .builder__alt { text-align: center; font-size: 0.97rem; color: var(--ameixa-2); }
+
+  @media (min-width: 560px) { .field-row { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) {
+    .order__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 5rem; }
+    .order__steps { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+</style>
